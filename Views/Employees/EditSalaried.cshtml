@@ -1,0 +1,50 @@
+@model PayEFCoreWeb.ViewModels.SalariedEmployeeViewModel
+@{
+    ViewData["Title"] = "Edit Salaried Employee";
+    int empId = (int)ViewBag.EmployeeId;
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-warning">
+                <h5 class="mb-0">Edit Salaried Employee</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="EditSalaried" asp-route-id="@empId" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                        <input asp-for="FirstName" class="form-control" />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="LastName" class="form-label fw-semibold"></label>
+                        <input asp-for="LastName" class="form-control" />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="Salary" class="form-label fw-semibold">
+                            Weekly Salary <span class="text-muted fw-normal">(0 – 100,000)</span>
+                        </label>
+                        <input asp-for="Salary" class="form-control"
+                               type="number" step="0.01" min="0" max="100000" />
+                        <span asp-validation-for="Salary" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-warning">Save Changes</button>
+                        <a asp-action="Index" asp-route-type="Salaried"
+                           class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

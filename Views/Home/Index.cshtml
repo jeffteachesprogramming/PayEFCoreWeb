@@ -1,0 +1,32 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0">💼 Payroll System</h4>
+            </div>
+            <div class="card-body">
+                <p class="card-text text-muted mb-4">
+                    This is an updated payroll program.
+                    Select an employee type below to view, add, edit, or delete employees.
+                </p>
+                <div class="row g-3">
+                    @foreach (var type in (string[])ViewBag.EmployeeTypes)
+                    {
+                        <div class="col-6">
+                            <a asp-controller="Employees"
+                               asp-action="Index"
+                               asp-route-type="@type"
+                               class="btn btn-primary w-100 py-3 fs-5">
+                                @type
+                            </a>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

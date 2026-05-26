@@ -1,0 +1,81 @@
+@model IEnumerable<PayEFCoreWeb.ViewModels.EmployeeListRowViewModel>
+@{
+    string type = ViewBag.EmployeeType;
+    ViewData["Title"] = type + " Employees";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@type Employees</h2>
+    <div class="d-flex gap-2">
+        <a asp-action="Create" asp-route-type="@type" class="btn btn-success">
+            &#43; Add @type Employee
+        </a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+            &#8592; Home
+        </a>
+    </div>
+</div>
+
+<!-- Employee type tab strip -->
+<ul class="nav nav-tabs mb-3">
+    @foreach (var t in (string[])ViewBag.EmployeeTypes)
+    {
+        <li class="nav-item">
+            <a class="nav-link @(t == type ? "active" : "")"
+               asp-controller="Employees"
+               asp-action="Index"
+               asp-route-type="@t">@t</a>
+        </li>
+    }
+</ul>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">No @type employees found. Click <strong>Add</strong> to create one.</div>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Last Name</th>
+                    <th>First Name</th>
+                    <th>Details</th>
+                    <th class="text-end">Gross Pay</th>
+                    <th class="text-center">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@row.Id</td>
+                        <td>@row.LastName</td>
+                        <td>@row.FirstName</td>
+                        <td><span class="text-muted small">@row.Details</span></td>
+                        <td class="text-end fw-semibold">@row.GrossPay.ToString("C2")</td>
+                        <td class="text-center">
+                            <a asp-action="Edit"
+                               asp-route-id="@row.Id"
+                               class="btn btn-sm btn-warning me-1">Edit</a>
+
+                            <form asp-action="Delete" method="post" style="display:inline">
+                                <input type="hidden" name="id"   value="@row.Id" />
+                                <input type="hidden" name="type" value="@type" />
+                                @Html.AntiForgeryToken()
+                                <button type="submit"
+                                        class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Delete @row.FirstName @row.LastName?')">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">@Model.Count() employee(s) shown.</p>
+}

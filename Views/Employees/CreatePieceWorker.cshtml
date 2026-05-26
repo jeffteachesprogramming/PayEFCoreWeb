@@ -1,0 +1,57 @@
+@model PayEFCoreWeb.ViewModels.PieceWorkerEmployeeViewModel
+@{
+    ViewData["Title"] = "Add PieceWorker Employee";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">Add PieceWorker Employee</h5>
+            </div>
+            <div class="card-body">
+                <form asp-action="CreatePieceWorker" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" style="display:@(ViewData.ModelState.IsValid ? "none" : "block")"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="FirstName" class="form-label fw-semibold"></label>
+                        <input asp-for="FirstName" class="form-control" placeholder="Enter first name" />
+                        <span asp-validation-for="FirstName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="LastName" class="form-label fw-semibold"></label>
+                        <input asp-for="LastName" class="form-control" placeholder="Enter last name" />
+                        <span asp-validation-for="LastName" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="PiecesMade" class="form-label fw-semibold">
+                            Pieces Made <span class="text-muted fw-normal">(0 – 100)</span>
+                        </label>
+                        <input asp-for="PiecesMade" class="form-control"
+                               type="number" step="1" min="0" max="100" />
+                        <span asp-validation-for="PiecesMade" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="PricePerPiece" class="form-label fw-semibold">
+                            Price Per Piece <span class="text-muted fw-normal">(0.01 – 1.00)</span>
+                        </label>
+                        <input asp-for="PricePerPiece" class="form-control"
+                               type="number" step="0.01" min="0.01" max="1.00" />
+                        <span asp-validation-for="PricePerPiece" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-success">Add Employee</button>
+                        <a asp-action="Index" asp-route-type="PieceWorker"
+                           class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
